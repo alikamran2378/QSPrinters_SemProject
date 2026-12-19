@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@yield('title', 'Admin') | QS Printers</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+  body { background:#111d2b !important; color:#edf3f8; }
+
+:root {
+    --admin-bg: #101b2a;
+    --admin-surface: #1b2b3d;
+    --admin-surface-soft: #22364b;
+    --admin-border: #40566d;
+    --admin-text: #f1f5f9;
+    --admin-muted: #c2ceda;
+    --admin-accent: #67d5e8;
+}
+
+body {
+    background: var(--admin-bg) !important;
+    color: var(--admin-text);
+}
+
+main {
+    color: var(--admin-text);
+}
+
+main h1, main h2, main h3, main h4,
+main h5, main h6, main label, main dt,
+main strong {
+    color: var(--admin-text);
+}
+
+main p, main dd, main li, main span {
+    color: inherit;
+}
+
+.card {
+    background: var(--admin-surface);
+    color: var(--admin-text);
+    border: 1px solid var(--admin-border);
+    border-radius: .75rem;
+}
+
+.card-body {
+    color: var(--admin-text);
+}
+
+.card h5 {
+    font-weight: 650;
+    margin-bottom: 1rem;
+}
+
+dl dt {
+    color: #dce6ef;
+    font-weight: 600;
+}
+
+dl dd {
+    color: #f1f5f9;
+    overflow-wrap: anywhere;
+}
+
+.text-muted {
+    color: var(--admin-muted) !important;
+}
+
+a {
+    color: var(--admin-accent);
+}
+
+a:hover {
+    color: #a5f0fb;
+}
+
+.navbar a, .navbar .navbar-brand {
+    color: #fff;
+}
+
+.form-label {
+    color: var(--admin-text) !important;
+    font-weight: 600;
+}
+
+.form-control, .form-select {
+    background-color: #122235;
+    color: #f4f7fb;
+    border: 1px solid var(--admin-border);
+}
+
+.form-control::placeholder {
+    color: #aebdcb;
+    opacity: 1;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #122235;
+    color: #fff;
+    border-color: var(--admin-accent);
+    box-shadow: 0 0 0 .2rem rgba(103, 213, 232, .18);
+}
+
+.form-select option {
+    background: #17283e;
+    color: #fff;
+}
+
+.form-control:disabled, .form-select:disabled {
+    background-color: #26384b;
+    color: #c2ceda;
+}
+
+.invalid-feedback {
+    color: #ff9b9b;
+}
+
+.btn-primary {
+    color: #081923;
+    background: #67d5e8;
+    border-color: #67d5e8;
+    font-weight: 650;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    color: #081923;
+    background: #91e6f2;
+    border-color: #91e6f2;
+}
+
+.alert-success {
+    color: #d1fae5;
+    background: #123c32;
+    border-color: #23634f;
+}
+
+.alert-danger {
+    color: #fee2e2;
+    background: #4a2028;
+    border-color: #803744;
+}
+
+.table {
+    --bs-table-bg: var(--admin-surface);
+    --bs-table-color: var(--admin-text);
+    --bs-table-hover-bg: var(--admin-surface-soft);
+    --bs-table-hover-color: #fff;
+}
+
+.table-light {
+    --bs-table-bg: #263d53;
+    --bs-table-color: #fff;
+}
+
+hr {
+    border-color: var(--admin-border);
+    opacity: 1;
+}
+
+/* ===== FIX PAGE HEADINGS ===== */
+main > .d-flex h3,
+main > h3 {
+    color: #1b2b3d !important;
+    font-weight: 700;
+}
+
+main > h3 small {
+    color: #526579 !important;
+    font-weight: 500;
+}
+
+/* ===== FIX OPEN BUTTON IN ORDERS TABLE ===== */
+.table .btn-outline-dark {
+    color: #ffffff !important;
+    background-color: #087ea4 !important;
+    border: 1px solid #087ea4 !important;
+    font-weight: 600;
+}
+
+.table .btn-outline-dark:hover {
+    color: #ffffff !important;
+    background-color: #05617f !important;
+    border-color: #05617f !important;
+}
+
+/* ===== FIX ORDER REFERENCE AND DATE ===== */
+main > h3.mt-2 {
+    color: #1b2b3d !important;
+}
+
+main > h3.mt-2 small.text-muted {
+    color: #526579 !important;
+}
+
+/* ===== FIX ALL ORDERS LINK ===== */
+main > a.text-decoration-none {
+    color: #087ea4 !important;
+    font-weight: 600;
+}
+
+main > a.text-decoration-none:hover {
+    color: #055b78 !important;
+}
+
+</style>
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="{{ route('admin.orders.index') }}"><i class="bi bi-printer-fill me-2"></i>QS Printers Admin</a>
+    @if (session('is_admin'))
+      <div class="d-flex align-items-center gap-3 me-auto ms-4"><a class="text-light text-decoration-none" href="{{ route('admin.orders.index') }}">Orders</a><a class="text-light text-decoration-none" href="{{ route('admin.products.index') }}">Products</a></div>
+    @endif
+    @if (session('is_admin'))
+      <form method="POST" action="{{ route('admin.logout') }}">
+        @csrf
+        <button class="btn btn-sm btn-outline-light">Log out</button>
+      </form>
+    @endif
+  </div>
+</nav>
+<main class="container pb-5">
+  @if (session('success'))
+    <div class="alert alert-success">{{ session('success') }}</div>
+  @endif
+  @yield('content')
+</main>
+</body>
+</html>
