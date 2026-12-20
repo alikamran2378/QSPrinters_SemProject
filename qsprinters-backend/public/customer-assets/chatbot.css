@@ -1,0 +1,240 @@
+
+#qs-chatbot {
+    font-family: inherit;
+    position: relative;
+    z-index: 1055;
+}
+
+.qs-chat-launcher {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 60px;
+    height: 60px;
+    border: 0;
+    border-radius: 50%;
+    background: #c58a45;
+    color: #fff;
+    font-size: 25px;
+    box-shadow: 0 5px 22px #0003;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    z-index: 1056;
+    transition: transform .2s, background .2s;
+}
+
+.qs-chat-launcher:hover {
+    transform: translateY(-3px);
+    background: #a96f2e;
+}
+
+.qs-chat-panel {
+    position: fixed;
+    right: 22px;
+    bottom: 94px;
+    width: min(370px, calc(100vw - 28px));
+    height: min(540px, calc(100vh - 125px));
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 17px;
+    box-shadow: 0 14px 45px #0002;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1056;
+}
+
+.qs-chat-panel.is-open {
+    display: flex;
+}
+
+.qs-chat-header {
+    background: #202b36;
+    color: white;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.qs-chat-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qs-chat-avatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #c58a45;
+}
+
+.qs-chat-brand strong,
+.qs-chat-brand small {
+    display: block;
+}
+
+.qs-chat-brand small {
+    font-size: 11px;
+    color: #d6dce2;
+    margin-top: 2px;
+}
+
+.qs-chat-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.qs-chat-actions button {
+    border: 0;
+    background: transparent;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+}
+
+.qs-chat-actions button:hover {
+    background: #ffffff20;
+}
+
+.qs-chat-messages {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    flex: 1;
+    background: #f7f8fa;
+}
+
+.qs-chat-message {
+    max-width: 88%;
+    padding: 10px 12px;
+    border-radius: 13px;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.qs-chat-message.assistant {
+    align-self: flex-start;
+    background: white;
+    border: 1px solid #e7e9ed;
+    color: #28323c;
+    border-bottom-left-radius: 4px;
+}
+
+.qs-chat-message.user {
+    align-self: flex-end;
+    background: #c58a45;
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+.qs-chat-message.error {
+    align-self: flex-start;
+    background: #fff1f0;
+    color: #9f2822;
+    border: 1px solid #ffd8d5;
+}
+
+.qs-chat-typing {
+    padding: 0 15px 8px;
+    font-size: 11px;
+    color: #687482;
+    background: #f7f8fa;
+}
+
+.qs-chat-typing span {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    background: #c58a45;
+    border-radius: 50%;
+    margin-right: 3px;
+    animation: qs-pulse .9s infinite alternate;
+}
+
+.qs-chat-typing span:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.qs-chat-typing span:nth-child(3) {
+    animation-delay: .4s;
+}
+
+@keyframes qs-pulse {
+    to {
+        opacity: .25;
+        transform: translateY(-3px);
+    }
+}
+
+.qs-chat-form {
+    display: flex;
+    gap: 8px;
+    padding: 11px;
+    border-top: 1px solid #eceef1;
+    background: #fff;
+}
+
+.qs-chat-form input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #d9dee5;
+    border-radius: 22px;
+    padding: 10px 13px;
+    font-size: 13px;
+    outline: none;
+}
+
+.qs-chat-form input:focus {
+    border-color: #c58a45;
+    box-shadow: 0 0 0 2px #c58a4525;
+}
+
+.qs-chat-form button {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border: 0;
+    border-radius: 50%;
+    background: #c58a45;
+    color: white;
+}
+
+.qs-chat-form button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.qs-chat-footnote {
+    margin: 0;
+    padding: 0 12px 9px;
+    text-align: center;
+    font-size: 10px;
+    color: #88919a;
+    background: #fff;
+}
+
+@media (max-width: 480px) {
+    .qs-chat-launcher {
+        right: 15px;
+        bottom: 15px;
+        width: 55px;
+        height: 55px;
+    }
+
+    .qs-chat-panel {
+        right: 10px;
+        bottom: 80px;
+        width: calc(100vw - 20px);
+        height: min(560px, calc(100vh - 100px));
+    }
+}
