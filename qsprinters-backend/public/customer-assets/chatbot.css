@@ -5,10 +5,12 @@
     z-index: 1055;
 }
 
+/* Chatbot launcher button */
+
 .qs-chat-launcher {
     position: fixed;
     right: 22px;
-    bottom: 22px;
+    bottom: 88px;
     width: 60px;
     height: 60px;
     border: 0;
@@ -29,12 +31,15 @@
     background: #a96f2e;
 }
 
+/* Chatbot popup panel */
+
 .qs-chat-panel {
     position: fixed;
     right: 22px;
-    bottom: 94px;
+    bottom: 158px;
     width: min(370px, calc(100vw - 28px));
-    height: min(540px, calc(100vh - 125px));
+    height: min(540px, calc(100vh - 180px));
+    max-height: calc(100dvh - 180px);
     background: #fff;
     border: 1px solid #e5e7eb;
     border-radius: 17px;
@@ -48,6 +53,8 @@
 .qs-chat-panel.is-open {
     display: flex;
 }
+
+/* Header */
 
 .qs-chat-header {
     background: #202b36;
@@ -84,6 +91,8 @@
     margin-top: 2px;
 }
 
+/* Header action buttons */
+
 .qs-chat-actions {
     display: flex;
     gap: 5px;
@@ -101,6 +110,8 @@
 .qs-chat-actions button:hover {
     background: #ffffff20;
 }
+
+/* Messages area */
 
 .qs-chat-messages {
     padding: 15px;
@@ -144,6 +155,8 @@
     border: 1px solid #ffd8d5;
 }
 
+/* Typing animation */
+
 .qs-chat-typing {
     padding: 0 15px 8px;
     font-size: 11px;
@@ -175,6 +188,8 @@
         transform: translateY(-3px);
     }
 }
+
+/* Message input form */
 
 .qs-chat-form {
     display: flex;
@@ -214,6 +229,8 @@
     cursor: not-allowed;
 }
 
+/* Footer note */
+
 .qs-chat-footnote {
     margin: 0;
     padding: 0 12px 9px;
@@ -223,18 +240,22 @@
     background: #fff;
 }
 
+/* Mobile responsive positioning */
+
 @media (max-width: 480px) {
+
     .qs-chat-launcher {
         right: 15px;
-        bottom: 15px;
+        bottom: 80px;
         width: 55px;
         height: 55px;
     }
 
     .qs-chat-panel {
         right: 10px;
-        bottom: 80px;
+        bottom: 145px;
         width: calc(100vw - 20px);
-        height: min(560px, calc(100vh - 100px));
+        height: min(560px, calc(100vh - 165px));
+        max-height: calc(100dvh - 165px);
     }
 }

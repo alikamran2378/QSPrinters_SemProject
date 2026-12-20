@@ -55,7 +55,14 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     // 4. Active navbar link
-    const sectionIds = ['home', 'about', 'services', 'contact'];
+    const sectionIds = [
+    'home',
+    'about',
+    'services',
+    'reviews',
+    'order-tracking',
+    'contact'
+    ];   
     const navLinks = document.querySelectorAll('#navMenu .nav-link');
 
     function setActiveLink() {

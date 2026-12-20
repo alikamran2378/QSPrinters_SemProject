@@ -6,7 +6,8 @@
   <a href="{{ route('admin.products.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Add product</a>
 </div>
 <div class="card shadow-sm"><div class="table-responsive">
-<table class="table table-hover align-middle mb-0">
+<table class="table table-hover align-middle mb-0 text-dark"
+       style="--bs-table-color: #212529; --bs-table-hover-color: #212529;">
 <thead class="table-light"><tr><th>Name</th><th>Category</th><th>Minimum order</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
 <tbody>
 @forelse ($products as $product)

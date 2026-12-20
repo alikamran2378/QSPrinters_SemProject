@@ -1,0 +1,405 @@
+
+/* QS Printers: customer review and order tracking sections */
+
+.qs-reviews-section,
+.qs-tracking-section {
+    scroll-margin-top: 90px;
+}
+
+.qs-review-layout {
+    max-width: 1180px;
+    margin-inline: auto;
+}
+
+.qs-review-list-wrap {
+    padding: 2px 0 0 8px;
+}
+
+.qs-review-list-intro {
+    color: #c0ccd8;
+    margin: 0 0 14px;
+}
+
+.qs-review-sample-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #d8e8f2;
+    background: rgba(22, 168, 199, .12);
+    border: 1px solid rgba(22, 168, 199, .35);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: .76rem;
+    font-weight: 650;
+    margin-bottom: 14px;
+}
+
+.qs-review-card.is-sample {
+    border-left: 3px solid #16a8c7;
+}
+
+.qs-review-sample-label {
+    display: inline-block;
+    color: #b9eaf4;
+    font-size: .68rem;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    font-weight: 750;
+    margin-top: 9px;
+}
+
+/* Review and tracking cards */
+
+.qs-review-form-card,
+.qs-tracking-card,
+.qs-review-card {
+    background: var(--panel, #1d3044);
+    color: #f2f6fa;
+    border: 1px solid var(--border, #3b5268);
+    border-radius: var(--radius, 18px);
+    box-shadow: var(--shadow, 0 10px 30px rgba(0, 0, 0, .18));
+}
+
+.qs-review-form-card,
+.qs-tracking-card {
+    padding: clamp(18px, 3vw, 28px);
+}
+
+.qs-review-form-card h3,
+.qs-list-heading,
+.qs-review-card h3,
+.qs-tracking-result-card h3 {
+    color: #fff !important;
+}
+
+.qs-review-help {
+    color: #c0ccd8;
+    margin-bottom: 1.2rem;
+}
+
+/* Form labels */
+
+.qs-review-form-card .form-label,
+.qs-tracking-card .form-label {
+    color: #f2f6fa;
+    font-weight: 650;
+}
+
+/* Form inputs */
+
+.qs-review-form-card .form-control,
+.qs-review-form-card .form-select,
+.qs-tracking-card .form-control {
+    min-height: 46px;
+    background: #142438;
+    color: #fff;
+    border: 1px solid #496078;
+    border-radius: 10px;
+}
+
+.qs-review-form-card textarea.form-control {
+    min-height: 120px;
+}
+
+.qs-review-form-card .form-control::placeholder,
+.qs-tracking-card .form-control::placeholder {
+    color: #bdc9d5;
+    opacity: 1;
+}
+
+.qs-review-form-card .form-control:focus,
+.qs-review-form-card .form-select:focus,
+.qs-tracking-card .form-control:focus {
+    background: #142438;
+    color: #fff;
+    border-color: #16a8c7;
+    box-shadow: 0 0 0 .2rem rgba(22, 168, 199, .2);
+}
+
+.qs-review-form-card .form-select option {
+    background: #142438;
+    color: #fff;
+}
+
+/* Reviews heading */
+
+.qs-list-heading {
+    margin: 0 0 1rem;
+    font-size: 1.2rem;
+}
+
+/* Reviews list with internal scrollbar */
+
+.qs-reviews-list {
+    display: grid;
+    gap: 14px;
+    height: 430px;
+    overflow-y: scroll;
+    padding-right: 10px;
+    overscroll-behavior: contain;
+}
+
+.qs-reviews-list::-webkit-scrollbar {
+    width: 7px;
+}
+
+.qs-reviews-list::-webkit-scrollbar-track {
+    background: #263b50;
+    border-radius: 10px;
+}
+
+.qs-reviews-list::-webkit-scrollbar-thumb {
+    background: #16a8c7;
+    border-radius: 10px;
+}
+
+.qs-reviews-list::-webkit-scrollbar-thumb:hover {
+    background: #ffc21a;
+}
+
+/* Individual review cards */
+
+.qs-review-card {
+    padding: 18px 20px;
+}
+
+.qs-review-card h3 {
+    font-size: 1.02rem;
+    margin: 0;
+}
+
+.qs-review-stars {
+    color: #ffc21a;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.qs-review-message {
+    color: #e0e8f0;
+    margin: 10px 0 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.qs-review-date {
+    color: #bdc9d5;
+    font-size: .8rem;
+}
+
+/* Form feedback messages */
+
+.qs-form-feedback {
+    min-height: 1.2em;
+    margin: 12px 0 0;
+    color: #d9e4ed;
+}
+
+.qs-form-feedback.is-error {
+    color: #ff9b9b;
+}
+
+.qs-form-feedback.is-success {
+    color: #8de4c1;
+}
+
+/* Order tracking section */
+
+.qs-tracking-section {
+    background: var(--bg-alt, #162538);
+}
+
+.qs-tracking-card {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* Tracking result */
+
+.qs-tracking-result-card {
+    background: #142438;
+    border: 1px solid #496078;
+    color: #f2f6fa;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.qs-tracking-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.qs-tracking-meta > div {
+    background: #1d3044;
+    border: 1px solid #3b5268;
+    border-radius: 10px;
+    padding: 13px;
+    min-width: 0;
+}
+
+.qs-tracking-meta small {
+    display: block;
+    color: #c0ccd8;
+    margin-bottom: 4px;
+}
+
+.qs-tracking-meta strong {
+    display: block;
+    color: #fff;
+    overflow-wrap: anywhere;
+}
+
+/* Order progress */
+
+.qs-progress {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 26px 0 8px;
+}
+
+.qs-progress li {
+    position: relative;
+    flex: 1;
+    text-align: center;
+    color: #bdc9d5;
+    font-size: .76rem;
+    padding: 28px 5px 0;
+}
+
+.qs-progress li::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #8192a3;
+    background: #142438;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.qs-progress li::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: calc(-50% + 8px);
+    width: calc(100% - 16px);
+    height: 2px;
+    background: #53677c;
+}
+
+.qs-progress li:first-child::after {
+    display: none;
+}
+
+.qs-progress li.done,
+.qs-progress li.current {
+    color: #fff;
+    font-weight: 700;
+}
+
+.qs-progress li.done::before,
+.qs-progress li.current::before {
+    border-color: #16a8c7;
+    background: #16a8c7;
+}
+
+.qs-progress li.done::after {
+    background: #16a8c7;
+}
+
+/* Cancelled order */
+
+.qs-cancelled {
+    color: #fff;
+    background: #642b37;
+    border: 1px solid #a64c5d;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+/* Next step information */
+
+.qs-next-step {
+    color: #fff;
+    background: #263b50;
+    border-left: 3px solid #ffc21a;
+    padding: 12px 14px;
+    border-radius: 7px;
+}
+
+/* Map */
+
+.qs-map-frame {
+    width: 100%;
+    min-height: 340px;
+    overflow: hidden;
+    border-radius: var(--radius, 18px);
+    border: 1px solid var(--border, #3b5268);
+    box-shadow: var(--shadow);
+}
+
+.qs-map-frame iframe {
+    display: block;
+    width: 100%;
+    height: 360px;
+    border: 0;
+}
+
+/* Responsive design */
+
+@media (max-width: 767px) {
+
+    .qs-review-form-card,
+    .qs-tracking-card {
+        padding: 18px;
+    }
+
+    .qs-review-list-wrap {
+        padding-left: 0;
+    }
+
+    .qs-reviews-list {
+        max-height: 380px;
+        padding-right: 7px;
+    }
+
+    .qs-tracking-meta {
+        grid-template-columns: 1fr;
+    }
+
+    .qs-progress {
+        display: grid;
+        grid-template-columns: 1fr;
+        margin: 18px 0;
+    }
+
+    .qs-progress li {
+        text-align: left;
+        min-height: 42px;
+        padding: 4px 8px 8px 34px;
+        font-size: .84rem;
+    }
+
+    .qs-progress li::before {
+        left: 8px;
+        top: 3px;
+        transform: none;
+    }
+
+    .qs-progress li::after {
+        left: 15px;
+        top: 17px;
+        width: 2px;
+        height: 30px;
+    }
+
+    .qs-map-frame,
+    .qs-map-frame iframe {
+        min-height: 290px;
+        height: 290px;
+    }
+}
