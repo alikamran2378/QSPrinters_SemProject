@@ -462,5 +462,4 @@ async function loadProducts() {
 
 }
 // 19. PAGE LOAD HONE PAR PRODUCTS FETCH KARNA.
-
 loadProducts();
