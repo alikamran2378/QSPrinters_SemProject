@@ -131,6 +131,12 @@
     text-align: left !important;
     box-sizing: border-box;
 }
+.qs-chat-message.assistant {
+    text-align: left !important;
+    white-space: normal !important;
+    align-self: flex-start;
+    width: fit-content;
+}
 .qs-chat-message p {
     margin: 0;
     text-align: left !important;

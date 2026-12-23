@@ -72,12 +72,7 @@
                 aria-live="polite"
             >
 
-                <div class="qs-chat-message assistant">
-
-                    Assalam-o-Alaikum! Welcome to QS Printers.
-                    How can I help you with our products,
-                    packaging or custom orders?
-
+                <div class="qs-chat-message assistant">Assalam-o-Alaikum! Welcome to QS Printers. How can I help you with our products, packaging or custom orders?</div>
                 </div>
 
             </div>
