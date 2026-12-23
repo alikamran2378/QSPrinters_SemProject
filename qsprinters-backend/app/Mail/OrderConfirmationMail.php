@@ -2,8 +2,8 @@
 namespace App\Mail;
 
 use App\Models\CustomOrder;
-use Illuminate\Bus\Queueable;
-use Illuminate\Mail\Mailable;
+use Illuminate\Bus\Queueable; //Email ko queue mein bhejne ke liye
+use Illuminate\Mail\Mailable; //Base class email ke liye object banati
 use Illuminate\Queue\SerializesModels;
 
 class OrderConfirmationMail extends Mailable
@@ -17,6 +17,7 @@ class OrderConfirmationMail extends Mailable
         $this->order = $order;
     }
 
+    //Email ka subject aur view set karna
     public function build()
     {
         return $this->subject('Your Custom Order Confirmation')

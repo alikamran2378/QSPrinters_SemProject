@@ -40,11 +40,8 @@ class OrderTrackingController extends Controller
 
         $keys = array_keys($progress);
 
-        $currentIndex = array_search(
-            $order->status,
-            $keys,
-            true
-        );
+        //Array_Search value ki index return karta
+        $currentIndex = array_search($order->status, $keys,true);
 
         // Next step based on current order status.
         $nextSteps = [

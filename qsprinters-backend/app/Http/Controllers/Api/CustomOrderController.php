@@ -46,7 +46,7 @@ class CustomOrderController extends Controller
             Mail::to($order->email)
                 ->send(new OrderConfirmationMail($order));
         } catch (Throwable $e) {
-            report($e);
+            report($e); //Eror log mein ajayega and order hoajyega
         }
 
         return response()->json([

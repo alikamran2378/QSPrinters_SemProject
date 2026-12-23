@@ -1,11 +1,8 @@
-
 #qs-chatbot {
     font-family: inherit;
     position: relative;
     z-index: 1055;
 }
-
-/* Chatbot launcher button */
 
 .qs-chat-launcher {
     position: fixed;
@@ -32,7 +29,6 @@
 }
 
 /* Chatbot popup panel */
-
 .qs-chat-panel {
     position: fixed;
     right: 22px;
@@ -131,8 +127,13 @@
     line-height: 1.5;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+    text-align: left !important;
+    box-sizing: border-box;
 }
-
+.qs-chat-message p {
+    margin: 0;
+    text-align: left !important;
+}
 .qs-chat-message.assistant {
     align-self: flex-start;
     background: white;
