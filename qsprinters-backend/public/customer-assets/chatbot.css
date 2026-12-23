@@ -128,25 +128,21 @@
     white-space: normal;
     text-align: left;
     overflow-wrap: anywhere;
-    text-align: left !important;
     box-sizing: border-box;
 }
 .qs-chat-message.assistant {
-    text-align: left !important;
-    white-space: normal !important;
     align-self: flex-start;
+    text-align: left;
+    white-space: normal;
     width: fit-content;
-}
-.qs-chat-message p {
-    margin: 0;
-    text-align: left !important;
-}
-.qs-chat-message.assistant {
-    align-self: flex-start;
     background: white;
     border: 1px solid #e7e9ed;
     color: #28323c;
     border-bottom-left-radius: 4px;
+}
+.qs-chat-message p {
+    margin: 0;
+    text-align: left;
 }
 
 .qs-chat-message.user {
