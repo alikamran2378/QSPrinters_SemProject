@@ -125,7 +125,8 @@
     border-radius: 13px;
     font-size: 13px;
     line-height: 1.5;
-    white-space: pre-wrap;
+    white-space: normal;
+    text-align: left;
     overflow-wrap: anywhere;
     text-align: left !important;
     box-sizing: border-box;
